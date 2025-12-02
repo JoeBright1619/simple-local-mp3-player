@@ -35,6 +35,7 @@ def build_components(root, app):
 
     tk.Button(frame, text="Next", width=12, command=app.next).grid(row=1, column=2, padx=5, pady=5)
     tk.Button(frame, text="Stop", width=12, command=app.stop).grid(row=2, column=0, columnspan=3, pady=5)
+    tk.Button(frame, text="Restart Playlist", width=12, command=app.restart_playlist).grid(row=0, column=2, columnspan=2, pady=5)
 
     return (
         song_label,

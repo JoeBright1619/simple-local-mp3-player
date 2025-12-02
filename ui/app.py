@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk, filedialog
+from tkinter import ttk, filedialog, messagebox
 
 from audio.player import MusicPlayer
 from audio.playlist import Playlist
@@ -13,7 +13,7 @@ class MusicApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Simple MP3 Player")
-        self.root.geometry("400x400")
+        self.root.geometry("500x500")
 
         # Core logic
         self.player = MusicPlayer()
@@ -38,10 +38,28 @@ class MusicApp:
         if not folder:
             return
 
+        folder_info = None
+        try:
+            from audio import history
+            folder_info = history.get_folder_info(folder)
+        except:
+            pass
+
         self.playlist.load_folder(folder)
+
+        # If folder was played recently and not at the end, ask user
+        if folder_info:
+            last_index = folder_info["last_index"]
+            if last_index < len(self.playlist.songs) - 1 and history.was_recently_played(folder):
+                answer = messagebox.askyesno("Reshuffle Playlist?",
+                                            "This folder was recently played. Do you want to reshuffle and restart the playlist?")
+                if answer:
+                    self.playlist.shuffle_after_current()
+                    self.playlist.restart()
+
         self.play()
         self.play_button.config(text="Pause")
-
+        
     def play(self):
         song = self.playlist.current_song()
         if not song:
@@ -76,6 +94,11 @@ class MusicApp:
         self.play_button.config(text="Play")
         self.progress_bar['value'] = 0
         self.current_time_label.config(text="00:00")
+    
+    def restart_playlist(self):
+        self.playlist.restart()
+        self.play()
+        self.play_button.config(text="Pause")
 
     # === DISPLAY ===
 

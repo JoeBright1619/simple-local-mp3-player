@@ -26,6 +26,7 @@ class MusicApp:
             self.total_time_label,
             self.progress_bar,
             self.play_button,
+            self.button_icons
         ) = build_components(root, self)
 
         # Start event loop

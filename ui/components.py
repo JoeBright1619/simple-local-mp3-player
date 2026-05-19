@@ -16,6 +16,10 @@ def build_components(root, app):
     style.map("TButton",
               background=[('active', '#777777')])
 
+    style.configure("TScale",
+                    troughcolor="#ddd",
+                    background="#148D1C")
+
     style.configure("TProgressbar",
                     troughcolor="#ddd",
                     background="#148D1C",
@@ -36,10 +40,13 @@ def build_components(root, app):
     current_time_label = ttk.Label(time_frame, text="00:00", style="Time.TLabel")
     current_time_label.pack(side=tk.LEFT)
 
-    progress_bar = ttk.Progressbar(
-        time_frame, orient=tk.HORIZONTAL, length=220, mode='determinate', style="TProgressbar"
+    progress_bar = ttk.Scale(
+        time_frame, from_=0, to=100, orient=tk.HORIZONTAL, length=220, style="TScale"
     )
     progress_bar.pack(side=tk.LEFT, padx=10)
+    
+    # Bind seeking event
+    progress_bar.bind("<ButtonRelease-1>", lambda e: app.seek_music(progress_bar.get()))
 
     total_time_label = ttk.Label(time_frame, text="00:00", style="Time.TLabel")
     total_time_label.pack(side=tk.LEFT)
@@ -69,22 +76,22 @@ def build_components(root, app):
     load_icon_img = load_icon("icons/folder.png")
 
     # Row 0: Load & Shuffle
-    ttk.Button(frame, text="Load", image=load_icon_img, compound="left", command=app.load_music).grid(row=0, column=0, padx=5, pady=5)
-    ttk.Button(frame, text="Shuffle", image=shuffle_icon, compound="left", command=app.reshuffle).grid(row=0, column=1, padx=5, pady=5)
-    ttk.Button(frame, text="Restart", image=restart_icon, compound="left", command=app.restart_playlist).grid(row=0, column=2, padx=5, pady=5)
+    ttk.Button(frame, text="Load", image=load_icon_img, compound="left", command=app.load_music, takefocus=0).grid(row=0, column=0, padx=5, pady=5)
+    ttk.Button(frame, text="Shuffle", image=shuffle_icon, compound="left", command=app.reshuffle, takefocus=0).grid(row=0, column=1, padx=5, pady=5)
+    ttk.Button(frame, text="Restart", image=restart_icon, compound="left", command=app.restart_playlist, takefocus=0).grid(row=0, column=2, padx=5, pady=5)
 
     # Row 1: Previous, Play/Pause, Next
-    prev_button = ttk.Button(frame, image=prev_icon, command=app.previous)
+    prev_button = ttk.Button(frame, image=prev_icon, command=app.previous, takefocus=0)
     prev_button.grid(row=1, column=0, padx=5, pady=5)
 
-    play_button = ttk.Button(frame, image=play_icon, command=app.pause_unpause)
+    play_button = ttk.Button(frame, image=play_icon, command=app.pause_unpause, takefocus=0)
     play_button.grid(row=1, column=1, padx=5, pady=5)
 
-    next_button = ttk.Button(frame, image=next_icon, command=app.next)
+    next_button = ttk.Button(frame, image=next_icon, command=app.next, takefocus=0)
     next_button.grid(row=1, column=2, padx=5, pady=5)
 
     # Row 2: Stop button
-    ttk.Button(frame, image=stop_icon, command=app.stop).grid(row=2, column=0, columnspan=3, pady=5)
+    ttk.Button(frame, image=stop_icon, command=app.stop, takefocus=0).grid(row=2, column=0, columnspan=3, pady=5)
 
     # Keep references to images so they don't get garbage collected
     button_icons = {

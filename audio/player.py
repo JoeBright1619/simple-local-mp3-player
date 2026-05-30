@@ -1,3 +1,6 @@
+import os
+os.environ.setdefault('SDL_AUDIODRIVER', 'directsound')
+
 import pygame
 from mutagen import File as MutagenFile
 
